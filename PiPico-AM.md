@@ -54,15 +54,36 @@
 
 ## Module 4: RF Amplifier (Breadboard #4)
 
-1. **Supply rails**: connect “+” to the 12 V rail and “−” to GND.
-2. **Transistor bias**: place an NPN (2N2222A).
+1. **Rails**
 
-   * Base bias: 47 kΩ from 12 V to base, 10 kΩ from base to GND.
-   * Emitter resistor: 56 Ω from emitter to GND.
-3. **RF drive in**: route the coupling cap from Module 3 through the 100 Ω series resistor into the transistor’s base.
-4. **Bypass**: optionally place a 10 µF cap across emitter resistor for RF.
-5. **Choke**: wire a 100 µH RF choke from 12 V to the transistor’s collector.
-6. **Decouple**: place a 0.1 µF ceramic from the collector node to GND.
+   * Tie the breadboard’s **“+”** to your **12 V** supply.
+   * Tie the **“–”** to ground.
+
+2. **Place Q1 (BS170)**
+
+   * **Source** pin → **GND (–)** rail.
+   * **Drain** pin → node “D” (see below).
+   * **Gate** pin → node “G” (see below).
+
+3. **Gate Drive**
+
+   * From your RP2040 RF‑out coupling cap wire, run a jumper to a **100 Ω resistor (R4)**, then to the **Gate (G)** of Q1.
+   * Add a **100 kΩ pulldown (R5)** from **Gate (G)** → **GND** to ensure Q1 stays off when RP2040 is idle.
+
+4. **DC Feed & Decoupling**
+
+   * Put the **100 µH RF choke (L1)** between **+12 V rail** → **Drain (D)** of Q1.
+   * Place the **0.1 µF ceramic cap (C4)** from **Drain (D)** → **GND** to shunt any RF to ground at the transistor.
+
+5. **Output Node “D”**
+
+   * The **Drain (D)** node now carries your high‑power, PWM‑modulated carrier.
+   * That node is **the input** to your **Module 5 matching/tuning network** (loading coil + tuning cap + antenna).
+
+   <br>
+
+When Q1 switches on, current flows from **+12 V → L1 → Drain → Q1 → GND**, exciting the tuned network in Module 5.  The coil+cap filter on that network converts the pulses back into a sine‑wave AM signal.
+
 
 
 ---
