@@ -144,12 +144,12 @@ Cable1,1,USB cable,USB‑Micro B,Programming
 
 ```csv
 Ref,Quantity,Part,Value,Notes
-Q1,1,NPN transistor,2N2222A,RF amp
-R4,1,Resistor,47 kΩ,Base bias
-R5,1,Resistor,10 kΩ,Base bias to GND
-Re,1,Resistor,56 Ω,Emitter resistor
-L1,1,RF choke,100 µH,Collector feed
-C4,1,Ceramic cap,0.1 µF,Collector decouple
+Q1,1,N‑channel MOSFET,BS170_D26Z,Source→GND, Drain→output network
+R4,1,Resistor,100 Ω,Gate series resistor
+R5,1,Resistor,100 kΩ,Gate pulldown to GND
+L1,1,RF choke,100 µH,+12 V→Drain isolation
+C4,1,Ceramic cap,0.1 µF,Drain decouple
+
 ```
 
 ### Module 5 – matching\_network\_bom.csv
