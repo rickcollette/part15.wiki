@@ -64,6 +64,7 @@
 5. **Choke**: wire a 100 µH RF choke from 12 V to the transistor’s collector.
 6. **Decouple**: place a 0.1 µF ceramic from the collector node to GND.
 
+
 ---
 
 ## Module 5: Output Matching & Harmonic Filter (Breadboard #5)
